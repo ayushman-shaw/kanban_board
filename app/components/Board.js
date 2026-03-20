@@ -99,12 +99,10 @@ export default function Board() {
   return (
     <div className="min-h-screen bg-zinc-900 text-white flex flex-col items-center py-10 px-4">
 
-      {/* Title */}
       <h1 className="text-4xl font-semibold mb-10 tracking-tight">
         Kanban Board
       </h1>
 
-      {/* Input Section */}
       <div className="flex w-full max-w-xl mb-12 rounded-lg overflow-hidden border border-zinc-700">
         <input
           type="text"
@@ -137,7 +135,6 @@ export default function Board() {
         </button>
       </div>
 
-      {/* Columns */}
       <div className="w-full flex justify-center">
         <div className="flex gap-12 max-w-6xl w-fit overflow-x-auto">
           {Object.keys(columns).map((columnId) => (
@@ -148,7 +145,6 @@ export default function Board() {
               onDrop={(e) => handleDrop(e, columnId)}
             >
 
-              {/* Header */}
               <div className="flex justify-between items-center px-4 py-3 border-b border-zinc-700 text-sm font-medium">
                 <span>{columns[columnId].name}</span>
                 <span className="text-xs text-gray-400">
@@ -156,10 +152,8 @@ export default function Board() {
                 </span>
               </div>
 
-              {/* Tasks */}
               <div className="p-3 flex flex-col gap-3 min-h-87.5">
 
-                {/* Empty State */}
                 {columns[columnId].items.length === 0 && (
                   <p className="text-xs text-gray-500 text-center mt-4">
                     No tasks
